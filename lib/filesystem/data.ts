@@ -402,7 +402,6 @@ What I'm currently focused on:
 
 ## Side Projects
 • This terminal portfolio
-• SEC Form ADV scraper
 • Dotfiles and developer tooling
 
 ## Learning
