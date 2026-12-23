@@ -421,7 +421,8 @@ Last updated: December 2026`),
 
 ## Terminal
 • Zsh (979 lines of config)
-• Ghostty + Rex
+• Ghostty
+• Rex (multiplexer)
 • AeroSpace (tiling window manager)
 • fzf, ripgrep, fd, bat, eza
 
