@@ -396,7 +396,7 @@ This is a hidden file that only appears with ls -a`),
 What I'm currently focused on:
 
 ## Work
-• Building Vault OS at Manhattan Wine Company
+• Deploying Vault OS at Manhattan Wine Company, replacing the legacy WMS
 • Shopify app development for wine merchants
 • Modernizing warehouse operations with software
 
@@ -410,7 +410,7 @@ What I'm currently focused on:
 • Shopify app ecosystem
 • Wine (WSET Level 2 certified)
 
-Last updated: February 2026`),
+Last updated: December 2026`),
     createFile('uses.txt', `# Uses
 
 ## Hardware
