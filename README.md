@@ -136,8 +136,7 @@ lib/
 │   ├── profile.ts         # Name, role, experience, contact (shared by terminal + HTML)
 │   └── types.ts           # Types + ANSI codes
 └── theme/
-    ├── themes.ts          # Theme registry
-    └── tokyo-night.ts     # Base theme
+    └── themes.ts          # Theme registry
 ```
 
 ## License

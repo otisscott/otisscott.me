@@ -3,8 +3,6 @@
  * Defines the structure for the virtual filesystem
  */
 
-export type FileType = 'file' | 'directory';
-
 export interface FileNode {
   type: 'file';
   name: string;
@@ -27,11 +25,6 @@ export interface DirectoryNode {
 }
 
 export type FileSystemNode = FileNode | DirectoryNode;
-
-export interface FileSystemState {
-  root: DirectoryNode;
-  currentPath: string;
-}
 
 // ANSI color codes for terminal output
 export const ANSI = {

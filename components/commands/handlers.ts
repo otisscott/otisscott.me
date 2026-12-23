@@ -911,7 +911,7 @@ export function openCommand(args: string[]): { output: string; url?: string } {
   }
 
   // Look for partial URLs like github.com/...
-  const partialMatch = content.match(/(?:github\.com|linkedin\.com|dataearn\.com|theamericanstoragecompany\.com)[^\s"',)]+/);
+  const partialMatch = content.match(/(?:github\.com|linkedin\.com|dataearn\.com)[^\s"',)]+/);
   if (partialMatch) {
     const url = `https://${partialMatch[0]}`;
     return { output: `${ANSI.green}Opening ${url}...${ANSI.reset}`, url };

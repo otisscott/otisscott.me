@@ -9,22 +9,7 @@
   --fg-secondary: #565f89;
   --fg-bright: #c0caf5;
 
-  /* Accent Colors */
-  --color-red: #f7768e;
-  --color-orange: #ff9e64;
-  --color-yellow: #e0af68;
-  --color-green: #9ece6a;
-  --color-teal: #73daca;
   --color-cyan: #7dcfff;
-  --color-blue: #7aa2f7;
-  --color-purple: #bb9af7;
-  --color-magenta: #ff007c;
-  --color-white: #c0caf5;
-
-  /* Terminal Chrome */
-  --chrome-close: #ff5f56;
-  --chrome-minimize: #ffbd2e;
-  --chrome-maximize: #27c93f;
 }
 
 html,
@@ -51,12 +36,6 @@ body {
   box-sizing: border-box;
   padding: 0;
   margin: 0;
-}
-
-/* Next.js root element */
-#__next {
-  height: 100%;
-  width: 100%;
 }
 
 a {
