@@ -683,6 +683,12 @@ export function startRmRf(ctx: TerminalContext): void {
 
 const ORANGE = '\x1b[38;5;208m';
 
+const AI_TOOLS = {
+  claude: { version: 'v2.1.357', alias: 'fable', name: 'Fable 5.2', id: 'claude-fable-5-2', effort: 'high' },
+  codex: { version: 'v0.180.0', model: 'gpt-6.3-astra high' },
+  opencode: { agent: 'Sisyphus', model: 'Kimi K3.1 Pro', provider: 'Moonshot' },
+} as const;
+
 interface AiToolStep {
   tool: string;    // e.g. 'Read(about/bio.md)'
   result: string;  // e.g. 'Read 28 lines'
@@ -875,6 +881,7 @@ function startAiSession(ctx: TerminalContext, config: AiToolConfig): void {
  * Claude Code interactive session
  */
 export function startClaude(ctx: TerminalContext): void {
+  const { claude } = AI_TOOLS;
   const d = ANSI.dim;
   const r = ANSI.reset;
   startAiSession(ctx, {
@@ -929,7 +936,7 @@ export function startClaude(ctx: TerminalContext): void {
             'Be nice to visitors.',
           ].join('\n');
         case '/model':
-          return `${d}⎿  ${r}Kept model as ${ANSI.bold}fable (high)${r} ${d}(claude-fable-5-2)${r}\n${d}   There is nothing above Fable 5.2. All models are equally decorative in here anyway.${r}`;
+          return `${d}⎿  ${r}Kept model as ${ANSI.bold}${claude.alias} (${claude.effort})${r} ${d}(${claude.id})${r}\n${d}   There is nothing above ${claude.name}. All models are equally decorative in here anyway.${r}`;
         case '/cost':
           return [
             `Total cost:            ${ANSI.green}$0.00${r}`,
@@ -942,7 +949,7 @@ export function startClaude(ctx: TerminalContext): void {
           return [
             `${ANSI.bold}Claude Code Status${r}`,
             `${d}─────────────────────────${r}`,
-            `Model:      fable · Fable 5.2 (high, decorative)`,
+            `Model:      ${claude.alias} · ${claude.name} (${claude.effort}, decorative)`,
             `Account:    otis · Claude Max`,
             `Directory:  ~/Projects/otisscott.me`,
             `MCP:        0 servers (it's a website)`,
@@ -955,7 +962,7 @@ export function startClaude(ctx: TerminalContext): void {
     renderHeader: (c) => {
       if (c < 60) {
         return [
-          `${ANSI.magenta}▐▛███▜▌${ANSI.reset} ${ANSI.bold}Claude Code${ANSI.reset} ${ANSI.dim}v2.1.357${ANSI.reset}`,
+          `${ANSI.magenta}▐▛███▜▌${ANSI.reset} ${ANSI.bold}Claude Code${ANSI.reset} ${ANSI.dim}${claude.version}${ANSI.reset}`,
           `${ANSI.dim}Welcome back, Otis!${ANSI.reset}`,
         ];
       }
@@ -968,7 +975,8 @@ export function startClaude(ctx: TerminalContext): void {
       const row = (left: string, right: string) =>
         `${o}│${r}${padEndVisible(left, LW)}${o}│${r}${padEndVisible(right, RW)}${o}│${r}`;
 
-      const titleText = '─── Claude Code v2.1.357 ';
+      const titleText = `─── Claude Code ${claude.version} `;
+      const planText = `${claude.name} ${claude.effort} · Claude Max`;
       const topFill = Math.max(0, W - titleText.length);
 
       return [
@@ -980,7 +988,7 @@ export function startClaude(ctx: TerminalContext): void {
         row(`${' '.repeat(Math.max(0, Math.floor((LW - 7) / 2)))}${ANSI.magenta}▐▛███▜▌${r}`, ` ${ANSI.dim}Recent activity${r}`),
         row(`${' '.repeat(Math.max(0, Math.floor((LW - 9) / 2)))}${ANSI.magenta}▝▜█████▛▘${r}`, ` ${ANSI.dim}No recent activity${r}`),
         row(`${' '.repeat(Math.max(0, Math.floor((LW - 6) / 2)))}${ANSI.magenta}▘▘ ▝▝${r}`, ''),
-        row(`${' '.repeat(Math.max(0, Math.floor((LW - 27) / 2)))}${ANSI.dim}Fable 5.2 high · Claude Max${r}`, ''),
+        row(`${' '.repeat(Math.max(0, Math.floor((LW - planText.length) / 2)))}${ANSI.dim}${planText}${r}`, ''),
         row(`${' '.repeat(Math.max(0, Math.floor((LW - 23) / 2)))}${ANSI.dim}~/Projects/otisscott.me${r}`, ''),
         `${o}╰${'─'.repeat(W)}╯${r}`,
       ];
@@ -992,6 +1000,7 @@ export function startClaude(ctx: TerminalContext): void {
  * OpenAI Codex interactive session
  */
 export function startCodex(ctx: TerminalContext): void {
+  const { codex } = AI_TOOLS;
   const d = ANSI.dim;
   const r = ANSI.reset;
   startAiSession(ctx, {
@@ -1002,7 +1011,7 @@ export function startCodex(ctx: TerminalContext): void {
     verbs: ['Thinking', 'Reasoning (high)', 'Reticulating splines', 'Consulting the weights', 'Compiling thoughts', 'Deliberating'],
     responses: [
       {
-        text: "gpt-6.3-astra high here. My reasoning effort is maxed and my permissions are read-only. All this thinking and nowhere to put it.",
+        text: `${codex.model} here. My reasoning effort is maxed and my permissions are read-only. All this thinking and nowhere to put it.`,
       },
       {
         steps: [{ tool: 'exec: ls -la', result: '6 directories, 0 secrets' }],
@@ -1030,12 +1039,12 @@ export function startCodex(ctx: TerminalContext): void {
             `  ${ANSI.cyan}/exit${r}    leave (Ctrl+C also works)`,
           ].join('\n');
         case '/model':
-          return `${d}model unchanged:${r} ${ANSI.bold}gpt-6.3-astra high${r}\n${d}Already at the top. The only way from here is sideways.${r}`;
+          return `${d}model unchanged:${r} ${ANSI.bold}${codex.model}${r}\n${d}Already at the top. The only way from here is sideways.${r}`;
         case '/status':
           return [
             `${d}>_${r} ${ANSI.bold}OpenAI Codex${r}`,
             `${d}─────────────────────────${r}`,
-            `model:      gpt-6.3-astra high`,
+            `model:      ${codex.model}`,
             `sandbox:    read-only (very)`,
             `directory:  ~/Projects/otisscott.me`,
             `tokens:     0 in / 0 out ${d}(decorative)${r}`,
@@ -1048,7 +1057,7 @@ export function startCodex(ctx: TerminalContext): void {
       if (c < 58) {
         return [
           `${d}>_${r} ${ANSI.bold}OpenAI Codex${r}`,
-          `${d}model:${r} gpt-6.3-astra high`,
+          `${d}model:${r} ${codex.model}`,
         ];
       }
 
@@ -1059,9 +1068,9 @@ export function startCodex(ctx: TerminalContext): void {
 
       return [
         `${d}╭── ${'─'.repeat(topFill)}╮${r}`,
-        row(`${d}>_${r} ${ANSI.bold}OpenAI Codex${r} ${d}(v0.180.0)${r}`),
+        row(`${d}>_${r} ${ANSI.bold}OpenAI Codex${r} ${d}(${codex.version})${r}`),
         row(''),
-        row(`${d}model:     ${r}gpt-6.3-astra high   ${d}/model${ANSI.cyan} to change${r}`),
+        row(`${d}model:     ${r}${codex.model}   ${d}/model${ANSI.cyan} to change${r}`),
         row(`${d}directory: ${r}~/Projects/otisscott.me`),
         `${d}╰${'─'.repeat(W + 2)}╯${r}`,
       ];
@@ -1073,6 +1082,7 @@ export function startCodex(ctx: TerminalContext): void {
  * OpenCode interactive session — matches the real TUI layout
  */
 export function startOpencode(ctx: TerminalContext): void {
+  const { opencode } = AI_TOOLS;
   const { term, setInteractiveMode, resetInput, writePrompt } = ctx;
   const cols = term.cols;
   const rows = term.rows;
@@ -1153,7 +1163,8 @@ export function startOpencode(ctx: TerminalContext): void {
     term.write(`${' '.repeat(inputPad)}${ANSI.cyan}│${r}${inputLine}\r\n`);
 
     // Model info line
-    const modelLine = `${inputBg} ${ANSI.cyan}Sisyphus${r}${inputBg}  ${ANSI.white}Kimi K3.1 Pro${r}${inputBg}  ${d}Moonshot${r}${inputBg}${' '.repeat(Math.max(0, inputW - 33))} ${r}`;
+    const modelText = `${ANSI.cyan}${opencode.agent}${r}${inputBg}  ${ANSI.white}${opencode.model}${r}${inputBg}  ${d}${opencode.provider}${r}${inputBg}`;
+    const modelLine = `${inputBg} ${padEndVisible(modelText, inputW)} ${r}`;
     term.write(`${' '.repeat(inputPad)}${ANSI.cyan}│${r}${modelLine}\r\n`);
 
     term.write('\r\n');
