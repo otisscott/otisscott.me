@@ -45,7 +45,7 @@ from the same virtual filesystem data, via `lib/filesystem/profile.ts`. Crawlers
 link previews and screen readers read it; it is shown visibly when JavaScript is off or
 the terminal fails to load.
 
-`bun scripts/take-screenshot.mjs` (with `bun dev` running) regenerates the README
+`bun scripts/take-screenshot.mjs` (with `bun run build && bun run start` running) regenerates the README
 hero and the Open Graph image `app/opengraph-image.png`.
 
 `gl` output is generated from real git history by `scripts/update-git-log.sh`, which

@@ -29,6 +29,7 @@ import {
 } from '@/components/commands/dispatch';
 import type { CommandContext } from '@/components/commands/dispatch';
 import { startBgJob, startKonami, startScreensaver, stopAllAnimations } from '@/components/commands/interactive';
+import { NAME, currentRole } from '@/lib/filesystem/profile';
 import { ANSI, padEndVisible, stripAnsi, visibleLength } from '@/lib/filesystem/types';
 
 const HISTORY_KEY = 'otisscott-terminal-history';
@@ -376,6 +377,7 @@ export default function Terminal() {
       // Write welcome message (adapts to terminal width)
       const writeWelcome = () => {
         const cols = term.cols;
+        const role = currentRole();
         term.writeln('');
 
         if (cols >= 50) {
@@ -386,17 +388,22 @@ export default function Terminal() {
 
           term.writeln(`${ANSI.cyan}  +${'-'.repeat(W)}+${ANSI.reset}`);
           term.writeln(brow(''));
-          term.writeln(brow(`   Welcome to ${ANSI.magenta}otisscott.me${ANSI.reset}`));
+          term.writeln(brow(`   ${ANSI.bold}${ANSI.magenta}${NAME}${ANSI.reset}`));
+          term.writeln(brow(`   ${role.title}`));
+          term.writeln(brow(`   ${role.company}`));
           term.writeln(brow(''));
           term.writeln(brow(`   Type ${ANSI.green}help${ANSI.reset} for commands`));
-          term.writeln(brow(`   Try ${ANSI.green}neofetch${ANSI.reset} or ${ANSI.green}cowsay${ANSI.reset}`));
+          term.writeln(brow(`   Try ${ANSI.green}projects${ANSI.reset}, ${ANSI.green}experience${ANSI.reset} or ${ANSI.green}pair steak${ANSI.reset}`));
           term.writeln(brow(''));
           term.writeln(`${ANSI.cyan}  +${'-'.repeat(W)}+${ANSI.reset}`);
         } else {
           // Borderless welcome for narrow screens
-          term.writeln(` Welcome to ${ANSI.magenta}otisscott.me${ANSI.reset}`);
+          term.writeln(` ${ANSI.bold}${ANSI.magenta}${NAME}${ANSI.reset}`);
+          term.writeln(` ${role.title}`);
+          term.writeln(` ${role.company}`);
           term.writeln('');
           term.writeln(` Type ${ANSI.green}help${ANSI.reset} for commands`);
+          term.writeln(` Try ${ANSI.green}projects${ANSI.reset} or ${ANSI.green}pair steak${ANSI.reset}`);
         }
 
         term.write(getPromptInfo() + '\r\n' + generatePromptSymbol());
